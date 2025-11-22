@@ -1,0 +1,17 @@
+import time
+
+tasks = []
+
+# Ask user how many tasks they want to add
+num_tasks = int(input("How many tasks do you want to add? "))
+
+# Get task details from user
+for i in range(num_tasks):
+    task_name = input(f"Enter name of task {i+1}: ")
+    seconds = int(input(f"Enter time in seconds to wait for '{task_name}': "))
+    tasks.append((task_name, seconds))
+
+# Execute tasks
+for task, sec in tasks:
+    time.sleep(sec)
+    print(f"Reminder: Time for {task}!")
